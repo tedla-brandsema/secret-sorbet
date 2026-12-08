@@ -19,11 +19,15 @@ This changelog tracks notable changes. Planned work remains in the
 - Clipboard cleanup leaves empty or non-text clipboard content untouched instead
   of clearing it.
 - CI actions are pinned to commit SHAs and kept current by Dependabot.
+- The native `aarch64-apple-darwin` CI job runs on `macos-26` instead of
+  `macos-15`, whose runners repeatedly failed to pick the job up.
 
 ### Security
 
 - Updated `ctutils` (RUSTSEC-2026-0385), `rustix` (RUSTSEC-2026-0486) and the
   yanked `clipboard-win` in the lockfiles.
+- Updated the test-only `serde_json` (RUSTSEC-2026-0649, -0650, -0659) and the
+  yanked `pin-project-lite` in the lockfile.
 - The HMAC keystream buffer is zeroized on drop, and the standard-input
   passphrase buffer is preallocated so it is never reallocated.
 
